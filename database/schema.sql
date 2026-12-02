@@ -27,3 +27,40 @@ create policy "Anyone can create groups"
     on public.groups for insert
     to anon, authenticated
     with check (true);
+
+-- User profiles are linked to Supabase Auth; passwords stay in auth.users.
+create table public."User" (
+    id uuid primary key references auth.users(id) on delete cascade,
+    "Name" text not null check (char_length(trim("Name")) > 0)
+);
+
+alter table public."User" enable row level security;
+
+-- The public directory exposes names only; profile IDs remain private.
+revoke select on public."User" from anon, authenticated;
+grant select ("Name") on public."User" to anon, authenticated;
+
+create policy "Anyone can view user profiles"
+    on public."User" for select
+    to anon, authenticated
+    using (true);
+
+create function public.handle_new_user()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+    insert into public."User" (id, "Name")
+    values (
+        new.id,
+        coalesce(nullif(trim(new.raw_user_meta_data ->> 'name'), ''), 'User')
+    );
+    return new;
+end;
+$$;
+
+create trigger on_auth_user_created
+    after insert on auth.users
+    for each row execute procedure public.handle_new_user();
