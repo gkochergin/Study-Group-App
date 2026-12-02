@@ -43,11 +43,13 @@ signupForm.addEventListener("submit", async (event) => {
 
         if (error) {
             showAuthMessage(`Could not create account: ${error.message}`);
+        } else if (!data.user) {
+            showAuthMessage("Could not create account: Supabase did not return a user.");
         } else if (data.session) {
-            showAuthMessage(`Account created. Welcome, ${name}!`);
+            showAuthMessage(`Account created in Supabase. Welcome, ${name}!`);
             signupForm.reset();
         } else {
-            showAuthMessage("Account created. Check your email to confirm your account.");
+            showAuthMessage("Account created in Supabase. Check your email to confirm your account.");
             signupForm.reset();
         }
     } catch (error) {
