@@ -37,6 +37,7 @@ createButton.addEventListener("click", async () => {
     document.querySelectorAll("input, textarea").forEach((box) => (box.value = ""));
 });
 
+// Populates the drop down menu for group creation file
 async function loadClasses() {
     const dropdown = document.getElementById("class-select");
 
