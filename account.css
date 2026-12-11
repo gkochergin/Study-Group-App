@@ -1,0 +1,69 @@
+body
+{
+    font-family: Ariel, sans-serif;
+    background-color: #ffffff;
+    margin: 0;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    box-sizing: border-box;
+    overflow-x: hidden;
+    overflow-y: hidden;
+}
+
+/* Keeps the "StudyCircle" name in the corner */
+.corner-heading
+{
+    white-space: nowrap;
+    position: relative;
+    z-index: 2;
+    text-align: start;
+}
+
+.center-heading
+{
+    white-space: nowrap;
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    width: 100%;
+    transform: translateY(-30px)
+}
+
+.horizontal-line
+{
+    white-space: nowrap;
+    position: relative;
+    z-index: 2;
+    border-bottom: 2px solid #333;
+    padding-bottom: 10px;
+    transform: translateY(-20px);
+}
+
+label
+{
+    display: inline-block;
+    margin-left: 16px;
+    margin-top: 8px;
+}
+
+#createAccount h2
+{
+    transform: translate(280px,-10px);
+}
+
+#createAccount
+{
+    transform: translate(330px,20px);
+}
+
+#login h2
+{
+    transform: translate(230px,0px);
+}
+
+#login
+{
+    transform: translate(450px,60px);
+}
