@@ -51,7 +51,7 @@ signupForm.addEventListener("submit", async (event) => {
             signupForm.reset();
         }
     } catch (error) {
-         showAuthMessage(`Could not create account: ${getErrorMessage(error)}`);
+        showAuthMessage(`Could not create account: ${getErrorMessage(error)}`);
     } finally {
         submitButton.disabled = false;
     }
