@@ -1,0 +1,60 @@
+/* Also used by group.html for the same header and page width */
+body
+{
+    font-family: Arial, sans-serif;
+    background-color: #ffffff;
+    margin: 0;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* "StudyCircle" on the left, Log out on the right */
+.topBar
+{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 2px solid #333;
+}
+
+.logo
+{
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #333;
+    text-decoration: none;
+}
+
+.profileInfo, .myGroups, .groupPage
+{
+    width: 550px;
+    max-width: 90vw;
+}
+
+.profileName
+{
+    margin-bottom: 4px;
+    color: #333;
+}
+
+.profileEmail
+{
+    margin-top: 0;
+    color: #666;
+}
+
+.myGroups h2
+{
+    color: #333;
+}
+
+/* Right side of the header on group.html: "Profile · Log out" or "Log in" */
+.headerLinks a, .headerLinks button
+{
+    margin-left: 12px;
+}

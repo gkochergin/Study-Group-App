@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>StudyCircle - Study Group</title>
+        <link rel="stylesheet" href="groupCard.css">
+        <link rel="stylesheet" href="profile.css">
+    </head>
+
+    <!-- One study group's own page. Its link (group.html?id=...) is what "Copy link" copies. -->
+    <body>
+        <header class="topBar">
+            <a href="homepage.html" class="logo">StudyCircle</a>
+            <nav class="headerLinks"></nav>
+        </header>
+
+        <!-- Filled in by group.js -->
+        <section class="groupPage">
+            <h2>Study Group</h2>
+            <div class="groupList"></div>
+        </section>
+
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
+        <script src="supabaseClient.js"></script>
+        <script src="groupCard.js"></script>
+        <script src="group.js"></script>
+    </body>
+</html>

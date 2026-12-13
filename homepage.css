@@ -59,27 +59,21 @@ h4
     color: #333;
 }
 
-/* One box per study group, same grey and rounded corners as the search bar */
-.groupCard
-{
-    background-color: #e6e6e6;
-    border-radius: 10px;
-    padding: 15px 20px;
-    margin-bottom: 15px;
-}
-
-.groupTitle
-{
-    margin: 0 0 8px 0;
-    color: #333;
-}
-
-.groupMeeting, .groupDescription, .groupMessage
-{
-    margin: 4px 0;
-}
-
 html
 {
     scroll-behavior: smooth;
+}
+
+/* Top-right "Hi, Name · Profile · Log out" (only visible when logged in) */
+.userBar
+{
+    position: fixed;
+    top: 15px;
+    right: 20px;
+    z-index: 3;
+}
+
+.userBar[hidden], .loginLink[hidden]
+{
+    display: none;
 }

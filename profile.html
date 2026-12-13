@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>StudyCircle - My Profile</title>
+        <link rel="stylesheet" href="groupCard.css">
+        <link rel="stylesheet" href="profile.css">
+    </head>
+
+    <body>
+        <header class="topBar">
+            <a href="homepage.html" class="logo">StudyCircle</a>
+            <button type="button" class="logOutButton">Log out</button>
+        </header>
+
+        <!-- Filled in by profile.js -->
+        <section class="profileInfo">
+            <h1 class="profileName"></h1>
+            <p class="profileEmail"></p>
+        </section>
+
+        <section class="myGroups">
+            <h2>My Study Groups</h2>
+            <div class="groupList"></div>
+        </section>
+
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
+        <script src="supabaseClient.js"></script>
+        <script src="groupCard.js"></script>
+        <script src="profile.js"></script>
+    </body>
+</html>

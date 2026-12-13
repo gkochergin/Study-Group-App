@@ -1,5 +1,40 @@
 // Shows every study group on the homepage, newest first.
+// If someone is logged in, it also shows their name + profile link and lets them join groups.
+// makeGroupCard, makeJoinControl, makeCopyLinkButton etc. come from groupCard.js.
 const groupList = document.querySelector(".groupList");
+const userBar = document.querySelector(".userBar");
+const loginLink = document.querySelector(".loginLink");
+
+let currentUser = null;           // null when nobody is logged in
+let joinedGroupIds = new Set();   // ids of groups the logged-in user already joined
+
+async function loadPage() {
+    const { data: { session } } = await db.auth.getSession();
+    currentUser = session ? session.user : null;
+
+    if (currentUser) {
+        showUserBar();
+        await loadMyMemberships();
+    }
+
+    await loadGroups();
+}
+
+// Top-right "Hi, Name · Profile · Log out"
+function showUserBar() {
+    userBar.querySelector(".userName").textContent = currentUser.user_metadata?.name || currentUser.email;
+    userBar.querySelector(".logOutButton").addEventListener("click", () => logOut(() => location.reload()));
+    userBar.hidden = false;
+    loginLink.hidden = true;
+    document.querySelector(".joinWord").textContent = " or ";   // "create one or browse users"
+}
+
+async function loadMyMemberships() {
+    const { data, error } = await db.from("group_members").select("group_id");
+    if (!error) {
+        joinedGroupIds = new Set(data.map((row) => row.group_id));
+    }
+}
 
 async function loadGroups() {
     const { data: groups, error } = await db
@@ -17,34 +52,14 @@ async function loadGroups() {
         return;
     }
 
-    groups.forEach((group) => groupList.appendChild(makeGroupCard(group)));
+    groups.forEach((group) => {
+        const card = makeGroupCard(group, true);
+        card.appendChild(makeButtonRow(
+            makeJoinControl(group, currentUser, joinedGroupIds.has(group.id)),
+            makeCopyLinkButton(group)
+        ));
+        groupList.appendChild(card);
+    });
 }
 
-// Builds the card for one group
-function makeGroupCard(group) {
-    const card = document.createElement("div");
-    card.className = "groupCard";
-
-    addLine(card, "groupTitle", group.course_name + " - Section " + group.section_number, "h3");
-
-    const meeting = [group.meeting_days, group.meeting_times].filter(Boolean).join(" at ");
-    if (meeting) {
-        addLine(card, "groupMeeting", "Meets: " + meeting);
-    }
-
-    if (group.description) {
-        addLine(card, "groupDescription", group.description);
-    }
-
-    return card;
-}
-
-// Uses textContent so whatever a user typed is shown as plain text, never run as HTML
-function addLine(parent, className, text, tag = "p") {
-    const line = document.createElement(tag);
-    line.className = className;
-    line.textContent = text;
-    parent.appendChild(line);
-}
-
-loadGroups();
+loadPage();
