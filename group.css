@@ -1,0 +1,104 @@
+
+/* Overall discussion area */
+.discussionSection
+{
+    max-width: 850px;
+    margin: 30px auto;
+}
+
+/* Create a post box */
+.createPost
+{
+    background-color: #e6e6e6;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 25px;
+}
+
+.createPost h3
+{
+    margin-top: 0;
+}
+
+/* Post text area */
+#postContent
+{
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font: inherit;
+    resize: vertical;
+}
+
+/* Post button */
+.postActions
+{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 12px;
+}
+
+#submitPost
+{
+    padding: 8px 18px;
+    background-color: #333;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font: inherit;
+}
+
+/* Individual discussion posts */
+.postCard
+{
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 15px;
+}
+
+.postHeader
+{
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.postContent
+{
+    margin: 10px 0;
+    white-space: pre-wrap;
+}
+
+/* Comments underneath posts */
+.commentsSection
+{
+    margin-top: 15px;
+    padding-left: 20px;
+    border-left: 3px solid #ddd;
+}
+
+.comment
+{
+    background-color: #f2f2f2;
+    border-radius: 8px;
+    padding: 12px;
+    margin: 10px 0;
+}
+
+/* Comment input */
+.commentForm textarea
+{
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font: inherit;
+    resize: vertical;
+}

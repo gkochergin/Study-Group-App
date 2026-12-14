@@ -27,7 +27,7 @@ h4
     position: relative;
     z-index: 2;
     white-space: nowrap;
-    transform: translateY(150px);
+    transform: translateY(70px);
 
 }
 
@@ -52,6 +52,7 @@ h4
     max-width: 90vw;
     margin-top: 170px;
     margin-bottom: 40px;
+    transform: translateY(-120px);
 }
 
 .allGroups h2

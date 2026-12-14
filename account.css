@@ -19,8 +19,13 @@ body
     position: relative;
     z-index: 2;
     text-align: start;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #333;
+    text-decoration: none;
 }
 
+/* For the "StudyCircle Account" heading */
 .center-heading
 {
     white-space: nowrap;
@@ -41,6 +46,7 @@ body
     transform: translateY(-20px);
 }
 
+/* Spaces the input boxes apart */
 label
 {
     display: inline-block;
@@ -48,21 +54,25 @@ label
     margin-top: 8px;
 }
 
+/* Moving the "Create an Account" text */
 #createAccount h2
 {
     transform: translate(280px,-10px);
 }
 
+/* Moving the account creation input boxes */
 #createAccount
 {
     transform: translate(330px,20px);
 }
 
+/* Moving the "Log in" text */
 #login h2
 {
     transform: translate(230px,0px);
 }
 
+/* Moving the log in input boxes */
 #login
 {
     transform: translate(450px,60px);

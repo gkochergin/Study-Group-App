@@ -18,6 +18,10 @@ body
     position: relative;
     z-index: 2;
     text-align: start;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #333;
+    text-decoration: none;
 }
 
 /* "Create a Study Group" heading gets centered with full access to the entire width of the page */

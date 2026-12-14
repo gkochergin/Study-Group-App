@@ -1,0 +1,139 @@
+* Unmerged path account.html
+diff --git a/createGroup.css b/createGroup.css
+index 417f9b7..bd310ff 100644
+--- a/createGroup.css
++++ b/createGroup.css
+@@ -7,6 +7,8 @@ body
+     display: flex;
+     flex-direction: column;
+     min-height: 100vh;
++    overflow-x: hidden;
++    overflow-y: hidden;
+ }
+ 
+ /* Keeps the "StudyCircle" name in the corner */
+@@ -39,46 +41,6 @@ body
+     transform: translateY(-20px);
+ }
+ 
+-/* Used to keep the "Course name" and "Section number" text on the same line */
+-.infoRow1
+-{
+-    white-space: nowrap;
+-    position: relative;
+-    z-index: 2;
+-    display: flex;
+-    justify-content: flex-start;
+-    align-items: center;
+-    width: 100%;
+-    padding: 0 10px;
+-    box-sizing: border-box;
+-    gap: 350px;
+-}
+-
+-/* Box for user to input the name of their course*/
+-.courseBox
+-{
+-    border: 2px solid black;
+-    border-radius: 5px;
+-    padding: 10px;
+-    width: 320px;
+-    transform: translateY(-10px);
+-    background-color: #e6e6e6;
+-
+-}
+-
+-/* Box for user to input the section number of their course*/
+-.sectionBox
+-{
+-    border: 2px solid black;
+-    border-radius: 5px;
+-    padding: 10px;
+-    width: 320px;
+-    transform: translateY(10px);
+-    transform: translateX(-230px);
+-    background-color: #e6e6e6;
+-
+-}
+-
+ .meetingInfo
+ {
+     transform: translateY(100px);
+@@ -127,27 +89,44 @@ body
+ 
+ .description
+ {
+-    transform: translate(1150px,-330px);
++    transform: translate(1150px,-240px);
+ }
+ 
+ /* Modifying the description box */
+ .description2
+ {
++    position: relative;
++    z-index: 10;
++    pointer-events: auto;
+     border: 2px solid black;
+     border-radius: 5px;
+     padding: 10px;
+     width: 320px;
+     height: 150px;
+-    transform: translate(1050px,-330px);
++    transform: translate(1050px,-230px);
+     background-color: #e6e6e6;
+ }
+ 
+ .createButton
+ {
++    position: relative;
++    z-index: 10;
++    cursor: pointer;
++    pointer-events: auto;
+     border: 2px solid black;
+     border-radius: 5px;
+     padding: 10px;
+     width: 320px;
+-    transform: translate(1065px,-250px);
++    transform: translate(1065px,-200px);
+     background-color: #2ac15c;
++
++}
++
++/* Used for the dropdown menu */
++#class-select
++{
++    height: 35px;
++    width: 250px;
++    border: 2px solid black;
++
+ }
+\ No newline at end of file
+diff --git a/createGroup.html b/createGroup.html
+index efb0d3a..53e9c19 100644
+--- a/createGroup.html
++++ b/createGroup.html
+@@ -13,17 +13,13 @@
+ 
+         <!-- COURSE INFORMATION SECTION -->
+ 
+-        <h2 class="corner-heading">Course information</h2>
++        <h2 class="corner-heading">Select a course</h2>
+ 
+-         <!-- This class is so that these two options can be on the same line, but in different elements-->
+-        <div class="infoRow1">
+-            <h3>Course name</h3> <h3>Section number</h3>
+-        </div>
+-        <div class="infoRow1"> <!-- Putting the input boxes on the same line -->
+-            <input type="text" class="courseBox" placeholder="Course Name">
+-            <input type="text" class="sectionBox" placeholder="Section Number">
+-        </div>
++        <!-- Drop down for the available classes -->
+ 
++        <label for="class-select"></label>
++        <select id="class-select" name="class_id" required>
++        </select>
+ 
+         <!-- MEETING INFORMATION SECTION -->
+ 
+* Unmerged path createGroup.js
+* Unmerged path homepage.html
