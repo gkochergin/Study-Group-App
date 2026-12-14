@@ -18,6 +18,14 @@ function getErrorMessage(error) {
     return String(error);
 }
 
+// Goes back to the page that sent them here (e.g. a shared group link), or the homepage.
+// Only plain pages on this site are allowed, so a link can't send people to an outside website.
+function goAfterLogin() {
+    const next = new URLSearchParams(location.search).get("next");
+    const isSafePage = next && /^[\w-]+\.html(\?[\w=&-]*)?$/.test(next);
+    window.location.href = isSafePage ? next : "homepage.html";
+}
+
 signupForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     const formData = new FormData(signupForm);
@@ -44,8 +52,8 @@ signupForm.addEventListener("submit", async (event) => {
         if (error) {
             showAuthMessage(`Could not create account: ${error.message}`);
         } else if (data.session) {
-            showAuthMessage(`Account created. Welcome, ${name}!`);
-            signupForm.reset();
+            // Signed in right away, so send them on (homepage, or the group link they came from).
+            goAfterLogin();
         } else {
             showAuthMessage("Account created. Check your email to confirm your account.");
             signupForm.reset();
@@ -73,9 +81,8 @@ loginForm.addEventListener("submit", async (event) => {
         if (error) {
             showAuthMessage(`Could not log in: ${error.message}`);
         } else {
-            const name = data.user.user_metadata?.name || email;
-            showAuthMessage(`Logged in. Welcome, ${name}!`);
-            loginForm.reset();
+            // Logged in, so send them on (homepage, or the group link they came from).
+            goAfterLogin();
         }
     } catch (error) {
         showAuthMessage(`Could not log in: ${getErrorMessage(error)}`);
