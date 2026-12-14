@@ -1,0 +1,105 @@
+Testing on creating a group:
+
+TC-01:	Create a valid study group	Select a course, enter Monday, 3:00 PM, and a description. Click CREATE.	Group is saved and “Study group created!” appears.
+-Test case complete and correct, saves study group and the popup appears.
+
+TC-02	Create without selecting a course	Leave course unselected and click CREATE.	“Please select a class.” appears.
+-Test case correct, when not entering a course, the program gives the user the popup- please select class.
+
+TC-03	Create without meeting time	Select a course and leave meeting time blank.	Group is successfully created.
+-Test case correct, when you select a course and leave the meeting time blank, the program lets you create a group
+
+TC-04	Create without meeting day	Select a course and leave meeting day blank.	Group is successfully created.
+-Test case correct, program allows you to create a group when the user selects a course and leaves meeting time blank
+
+TC-05	Create without description	Select a course and leave description blank.	Group is successfully created.
+-Test case correct, selecting a course and leaving the description blank still allows the user to create a group
+
+TC-06	Create with only course selected	Leave all other fields blank. Click CREATE.	Group is created because the other fields are optional in the current implementation.
+-Test case correct, all other fields besides course information are optional and will not trigger an error message
+
+TC-07	Double-click CREATE	Enter valid information and rapidly click CREATE twice.	Only one group is created while the request is processing.
+-Test case ran, user is unable to rapidly create two entries because of the popup the program generates
+
+TC-08	Course dropdown	Open the group creation page and select the dropdown.	Available courses and section numbers are displayed.
+-Test case correct, all course and section numbers are displayed correctly
+
+TC-09	Form reset	Successfully create a study group.	Meeting time, meeting day, and description fields clear.
+-Test case correct, group created, the only required information is course information
+
+TC-10	Extra whitespace	Enter meeting information with spaces before and after the text.	Extra surrounding spaces are removed before saving.
+- Test case correct, program allows user to create group with additional spaces added to beginning and end of words.
+
+Testing on Homepage and Study group browsing:
+
+TC-11	Display study groups	Open the homepage with existing groups in the database.	All existing study groups appear.
+-Test case correct, all created groups appear within the homepage.
+
+TC-12	Display newest group first	Create two groups consecutively and open the homepage.	The most recently created group appears first.
+-Test case correct, newest study group is pushed to the top of the created groups and older ones are pushed to the bottom.
+
+TC-13	Empty database	Open the homepage when no groups exist.	“No study groups yet. Be the first to create one!” appears.
+-Test case correct, an empty database would show that no study groups were created and that you need to make one.
+
+TC-14	Display course information	View an existing group.	Course name and section number are displayed correctly.
+-Test case correct, displayed information on courses is accurate and displayed correctly.
+
+TC-15	Display meeting information	View a group containing meeting days and times.	Meeting days and times appear in the group card.
+-Test case correct, meeting information view a group contains meeting times and days, these appear in the group card.
+
+TC-16	Display description	View a group containing a description.	The correct description appears.
+-Test case ran, there is no description view, however group description information is visiable.
+
+TC-17	Refresh homepage	Create a group and refresh the homepage.	The newly created group remains visible.
+-Test case correct, groups remain visible after refreshing the page.
+
+TC-18	Create group navigation	Click “create one” on the homepage.	User is directed to the group creation page.
+-Test case correct, the Create one link on the homepage directs the user to the group creation page.
+
+Account Creation:
+
+TC-19	Successful account creation	Enter a valid name, unused email, and acceptable password.	Account is created and a success or email confirmation message appears.
+-Test Case correct, a valid name, unused email and acceptable password create an account.
+
+TC-20	Missing name	Leave name blank and submit.	Account creation is prevented.
+-Program triggers error message, please fill out field.
+
+TC-21	Whitespace-only name	Enter only spaces in the name field.	“Please enter your name.” appears.
+-Test case correct, a whitespace only name triggers the program to tell the user the name field is not filled.
+
+TC-22	Invalid email	Enter student123 as the email.	Browser rejects the invalid email format.
+-Test case correct, program requires the user to enter an @ sign within email box.
+
+TC-23	Missing email	Leave email blank and submit.	Account creation is prevented.
+-Test case correct, error message, fill out field appears onto the email box.
+
+TC-24	Missing password	Leave password blank and submit.	Account creation is prevented.
+-Test case correct, error message, fill out field appears onto the password box.
+
+TC-25	Weak password	Enter a password that does not meet Supabase requirements.	Account creation is rejected.
+-Test Case is correct, password must contain at least 6 characters.
+
+TC-26	Duplicate email	Attempt to register using an existing email address.	No duplicate account is created. Response depends on Supabase authentication settings.
+-Test Case correct, duplicated emails will prevent a second account to be created with that email.
+
+TC-27	Successful form reset	Successfully create an account.	Name, email, and password fields clear.
+-Test case correct, after successfully creating an account, the fields for name, email and password all clear.
+
+User Login:
+TC-28	Successful login	Enter a registered email and correct password.	“Logged in. Welcome, [Name]!” appears.
+-Test case correct, a successful password and user name triggers the logged in. Welcome text for the user.
+
+TC-29	Incorrect password	Enter a registered email and incorrect password.	Login is rejected and an error appears.
+-Test case correct, an incorrect password triggers the program to create an error message, incorrect credentials, and prevent the user from logging in.
+
+TC-30	Unregistered email	Enter an email that does not belong to an account.	Login is rejected.
+-Test case correct, an incorrect email triggers the program to create an error message, incorrect credentials, and prevent the user from logging in.
+
+TC-31	Empty login fields	Leave email and password blank.	Browser prevents form submission.
+-Test case correct, the first empty box triggers a fill out this field error to the user.
+
+TC-32	Multiple login attempts	Rapidly click the login button.	Button is temporarily disabled while processing.
+-Test case correct, the program only allows one response at a time and button disables during processing.
+
+TC-33	Successful login form reset	Successfully log in.	Email and password fields clear.
+-Test case correct, all fields reset to blank after a successful login attempt.
