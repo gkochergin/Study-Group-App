@@ -1,3 +1,4 @@
+<!-- Logging into your account -->
 <!DOCTYPE html>
 <html>
     <head>
@@ -8,14 +9,14 @@
     </head>
 
     <body>
-        <h2 class="corner-heading">StudyCircle</h2>
-        <h1 class="center-heading">Create an Account or Log in</h1>
+        <a href="homepage.html" class="corner-heading">StudyCircle</a>
+        <h1 class="center-heading">StudyCircle Account</h1>
 
-        <div class="horizontal-line"></div> 
-        <!-- <h1>StudyCircle Account</h1> -->
+        <div class="horizontal-line"></div>
 
         <section id="createAccount">
             <h2>Create an account</h2>
+            <!-- A form that groups the inputs and buttons used in this page for signing up -->
             <form id="signup-form">
                 <label>
                     Name
@@ -35,6 +36,7 @@
 
         <section id="login">
             <h2>Log in</h2>
+        <!-- A form that groups the inputs and buttons used in this page for logging in -->
             <form id="login-form">
                 <label>
                     Email
@@ -42,6 +44,7 @@
                 </label>
                 <label>
                     Password
+                    <!-- "current-password" used to make sure that an existing password is expected -->
                     <input name="password" type="password" autocomplete="current-password" required>
                 </label>
                 <button type="submit">Log in</button>
@@ -50,6 +53,7 @@
 
         <p id="auth-message" role="status" aria-live="polite"></p>
 
+        <!-- Establishing connections to Javascript file and DB-->
         <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
         <script src="supabaseClient.js"></script>
         <script src="account.js"></script>

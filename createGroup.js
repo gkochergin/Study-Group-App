@@ -39,10 +39,14 @@ createButton.addEventListener("click", async () => {
 
 // Populates the drop down menu for group creation file
 async function loadClasses() {
+    //Getting the dropdown from the HTML file
     const dropdown = document.getElementById("class-select");
 
+    // Getting the classes and section numbers from the DB
     const { data, error } = await db
+        // Tells DB which table to access
         .from("classes")
+        // Tells DB which columns to retrieve
         .select("id, course_name, section_number");
 
     if (error) {
@@ -51,8 +55,10 @@ async function loadClasses() {
         return;
     }
 
+    // Default dropdown option that shows before the dropdown is clicked and a class is selected
     dropdown.innerHTML = '<option value="" disabled selected hidden>Select a class</option>';
 
+    // Looping through every classes the DB returns so Js can create an option for each one
     data.forEach(course => {
         const option = document.createElement("option");
 
@@ -62,8 +68,9 @@ async function loadClasses() {
         option.dataset.courseName = course.course_name;
         option.dataset.sectionNumber = course.section_number;
 
+        // Adds the option to the dropdown menu
         dropdown.appendChild(option);
     });
 }
-
+// Calling the function so JS can execute everything inside it
 loadClasses();
